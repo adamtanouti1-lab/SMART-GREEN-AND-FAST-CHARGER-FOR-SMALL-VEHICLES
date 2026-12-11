@@ -1,39 +1,41 @@
-# ☀️ Smart Green and Fast Charger for Small Vehicles
+# ☀️ Smart Green & Fast Charger for Small Vehicles
 
-**Équipe :** Adam Tanouti, Badr EL ouadi, Haitham Fouimtizi 
-**Encadrant :** Pr. [Nom de votre professeur]  
-**Établissement :** ENSAM Rabat — Université Mohammed V  
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Simulation%20Valid%C3%A9e-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Tool-MATLAB%2FSimulink%20R2024b-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Institution-ENSAM%20Rabat-orange?style=for-the-badge" />
+</p>
+
+---
+
+## 👥 Équipe du Projet
+* **TANOUTI Adam**
+* **EL OUADI Badr**
+* **FOUIMTIZI Haitam**
+
+**Encadrant :** M. NAJOUI  
+**Établissement :** École Nationale Supérieure d'Arts et Métiers (ENSAM) — Université Mohammed V, Rabat  
 **Année universitaire :** 2026 - 2027
 
-## 📋 Description du projet
-Conception, dimensionnement et simulation d'une station de charge rapide alimentée par panneaux photovoltaïques destinée aux petits véhicules électriques (trottinettes, scooters électriques, micro-voitures), intégrant la régulation MPPT, une batterie tampon Li-ion et un onduleur pur sinus.
+---
+
+## 📋 Description du Projet
+Ce dépôt regroupe les travaux de conception, de dimensionnement analytique et de modélisation dynamique d'une **station de recharge solaire domestique et autonome**. 
+
+Le système est taillé pour alimenter des véhicules électriques légers (type micro-voiture Citroën Ami et scooter électrique NIU NQi). Il intègre une chaîne complète d'électronique de puissance :
+* Un champ photovoltaïque avec **Tracker 1 axe** (Panneaux N-Type TOPCon bifaciaux - 1260 Wc).
+* Un étage de conversion DC/DC régulé (**Hacheur Buck** piloté par un algorithme MPPT *Incremental Conductance*).
+* Un stockage stationnaire tampon (**Batterie Lithium-Ion NMC 48V / 100Ah**).
+* Un onduleur DC/AC Pur Sinus (**3 kVA, 230V / 50Hz**).
+* Un système de gestion intelligente de l'énergie (**EMS**) assurant la priorité de charge et le délestage.
 
 ---
 
-## 📁 Structure du dépôt
+## 🏗️ Architecture du Système
+Le modèle sous **MATLAB/Simulink (Specialized Power Systems)** repose sur une approche de conception modulaire (*Model-Based Design*) :
 
-* **`/01_Documentation`** : Articles scientifiques de référence, comparatif des technologies photovoltaïques et fiche technique de l'onduleur (300–700 W).
-* **`/02_Dimensionnement`** : Tableaux de référence des tensions de batteries EV et Li-ion pour le dimensionnement des étages de conversion.
-* **`/03_Schemas`** : Architecture globale du système, schéma bloc de la station solaire et paramètres des panneaux PV.
-* **`/04_Simulations_v0.1`** : Modèles MATLAB/Simulink (`.slx`) des panneaux solaires, du contrôleur MPPT, de la batterie tampon et du système global.
-
----
-
-## 📊 État d'avancement
-
-| Phase / Tâche | Statut | Livrables associés |
-| :--- | :---: | :--- |
-| Recherche bibliographique & Cahier des charges | ✅ Terminé | `/01_Documentation` |
-| Analyse des tensions batteries (EV & Li-ion) | ✅ Terminé | `/02_Dimensionnement` |
-| Architecture globale & Paramétrage PV | ✅ Terminé | `/03_Schemas` |
-| Simulation du système sous Simulink (`v0.1`) | 🔄 En cours | `/04_Simulations_v0.1` |
-| Optimisation MPPT & Gestion intelligente de charge | ⏳ À faire | À venir |
-| Rédaction du rapport final & Présentation | ⏳ À faire | À venir |
-
----
-
-## 📝 Journal de bord (Suivi d'avancement)
-
-* **29 Nov 2026 :** Mise en place et structuration du dépôt GitHub ; dépôt des modèles Simulink `v0.1` (`global_model.slx`, `mppt_controller.slx`, `buffer_battery.slx`, `solar_panel.slx`, `solar_charging_sys_model.slx`).
-* **12 – 13 Nov 2026 :** Finalisation des tableaux de référence des tensions batteries et du schéma bloc du système de charge solaire.
-* **30 Oct 2026 :** Définition de l'architecture globale (`Overall_Model`) et revue bibliographique sur les technologies PV et onduleurs.
+```text
+[ Champ PV TOPCon + Tracker ] ---> [ Hacheur Buck (MPPT) ] ---> [ Bus DC 48V + Batterie NMC ] ---> [ Onduleur Pur Sinus 3kW ] ---> [ Véhicules (Ami / Scooter) ]
+                                              ^
+                                              |
+                                    [ Charge Controller (EMS) ]
